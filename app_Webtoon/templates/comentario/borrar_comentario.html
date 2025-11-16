@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+  <h3>Confirmar borrado</h3>
+  <p>¿Eliminar el comentario de <strong>{{ comentario.usuario.nombre_usuario }}</strong> en <strong>{{ comentario.episodio.titulo_episodio }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Sí, borrar</button>
+    <a class="btn btn-secondary" href="{% url 'app_Webtoon:ver_comentario' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

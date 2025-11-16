@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Agregar Comentario</h3>
+  <div class="card p-3 shadow-sm">
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label">Episodio</label>
+        <select class="form-select" name="episodio">
+          <option value="">-- Selecciona episodio --</option>
+          {% for e in episodios %}
+            <option value="{{ e.id }}">{{ e.webtoon.titulo }} — Ep {{ e.numero_episodio }}: {{ e.titulo_episodio }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <select class="form-select" name="usuario">
+          <option value="">-- Selecciona usuario --</option>
+          {% for u in usuarios %}
+            <option value="{{ u.id }}">{{ u.nombre_usuario }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Comentario</label>
+        <textarea class="form-control" name="texto_comentario" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Comentario raíz (opcional)</label>
+        <select class="form-select" name="parent_comentario">
+          <option value="">-- Ninguno --</option>
+          {% for c in comentarios %}
+            <option value="{{ c.id }}">{{ c.usuario.nombre_usuario }} — "{{ c.texto_comentario|truncatechars:50 }}"</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label class="form-label">Fecha (opcional)</label>
+          <input class="form-control" type="datetime-local" name="fecha_comentario">
+        </div>
+        <div class="col">
+          <label class="form-label">Likes (opcional)</label>
+          <input class="form-control" type="number" name="likes" value="0" min="0">
+        </div>
+      </div>
+
+      <button class="btn btn-primary">Guardar Comentario</button>
+      <a class="btn btn-secondary" href="{% url 'app_Webtoon:ver_comentario' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+<!-- app_Webtoon/templates/navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-light" style="background:transparent;">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'app_Webtoon:inicio' %}">
+        <i class="bi bi-book"></i> Sistema de Administración Webtoon
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'app_Webtoon:inicio' %}"><i class="bi bi-house-door"></i> Inicio</a></li>
+  
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-people"></i> Usuario</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_usuario' %}">Agregar Usuario</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_usuario' %}">Ver Usuario</a></li>
+            </ul>
+          </li>
+  
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-journal-bookmark"></i> Webtoons</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_webtoon' %}">Agregar webtoon</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_webtoons' %}">Ver webtoons</a></li>
+            </ul>
+          </li>
+          
+  
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-award"></i> Membresías</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_membresia' %}">Agregar membresía</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_membresia' %}">Ver membresías</a></li>
+            </ul>
+          </li>
+
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-bookmarks"></i> Subscripciones</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_subscripcion' %}">Agregar subscripción</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_subscripcion' %}">Ver subscripciones</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-collection-play"></i> Episodios</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_episodio' %}">Agregar episodio</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_episodio' %}">Ver episodios</a></li>
+            </ul>
+          </li>
+          
+          <li class="dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-collection-play"></i> Página Episodios</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_pagEpisodio' %}">Agregar Página Episodio</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_pagEpisodio' %}">Ver Página Episodio</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-chat-left-text"></i> Comentarios</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:agregar_comentario' %}">Agregar comentario</a></li>
+              <li><a class="dropdown-item" href="{% url 'app_Webtoon:ver_comentario' %}">Ver comentarios</a></li>
+            </ul>
+          </li>
+
+        </ul>
+        </div>
+        </div>
+    </nav>
+  

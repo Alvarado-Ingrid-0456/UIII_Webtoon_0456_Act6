@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Comentarios</h3>
+
+  <table class="table table-hover align-middle text-center">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Episodio</th>
+        <th>Usuario</th>
+        <th>Comentario</th>
+        <th>Fecha</th>
+        <th>Likes</th>
+        <th>Parent</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in comentarios %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.episodio.webtoon.titulo }} — Ep {{ c.episodio.numero_episodio }}</td>
+        <td>{{ c.usuario.nombre_usuario }}</td>
+        <td style="text-align:left;">{{ c.texto_comentario }}</td>
+        <td>{{ c.fecha_comentario }}</td>
+        <td>{{ c.likes }}</td>
+        <td>{% if c.parent_comentario %}{{ c.parent_comentario.usuario.nombre_usuario }}{% else %}-{% endif %}</td>
+        <td>
+          <a class="btn btn-sm btn-info" href="{% url 'app_Webtoon:actualizar_comentario' c.id %}">Editar</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'app_Webtoon:borrar_comentario' c.id %}">Borrar</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="text-muted">No hay comentarios aún</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a class="btn btn-primary" href="{% url 'app_Webtoon:agregar_comentario' %}">Agregar nuevo comentario</a>
+</div>
+{% endblock %}

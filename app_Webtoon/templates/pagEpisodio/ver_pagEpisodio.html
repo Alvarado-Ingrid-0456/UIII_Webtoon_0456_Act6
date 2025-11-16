@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Listado de Páginas de Episodio</h3>
+    <table class="table table-hover text-center">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Número Página</th>
+                <th>Imagen</th>
+                <th>Alt Text</th>
+                <th>Episodio</th>
+                <th>Webtoon</th>
+                <th>Fecha de Subida</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pag in paginas %}
+            <tr style="background:#fff;">
+                <td>{{ pag.id }}</td>
+                <td>{{ pag.numero_pagina }}</td>
+                <td>
+                    {% if pag.imagen_url %}
+                        <img src="{{ pag.imagen_url }}" alt="{{ pag.alt_text }}" style="width:120px; height:auto; border-radius:5px;">
+                    {% else %}
+                        <span style="color:gray;">Sin imagen</span>
+                    {% endif %}
+                </td>
+                <td>{{ pag.alt_text }}</td>
+                <td>{{ pag.episodio.titulo_episodio }}</td>
+                <td>{{ pag.episodio.webtoon.titulo }}</td>
+                <td>{{ pag.fecha_subida }}</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="{% url 'app_Webtoon:actualizar_pagEpisodio' pag.id %}">Editar</a> |
+                    <a class="btn btn-sm btn-danger" href="{% url 'app_Webtoon:borrar_pagEpisodio' pag.id %}">Borrar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="btn btn-primary" href="{% url 'app_Webtoon:agregar_pagEpisodio' %}">Agregar nueva Página de Episodio</a>
+</div>
+{% endblock %}

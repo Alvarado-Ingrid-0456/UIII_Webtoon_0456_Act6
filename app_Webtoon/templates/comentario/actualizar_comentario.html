@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Actualizar Comentario</h3>
+  <div class="card p-3 shadow-sm">
+    <form method="post" action="{% url 'app_Webtoon:realizar_actualizacion_comentario' comentario.id %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Episodio</label>
+        <select class="form-select" name="episodio">
+          {% for e in episodios %}
+            <option value="{{ e.id }}" {% if comentario.episodio.id == e.id %}selected{% endif %}>{{ e.webtoon.titulo }} — Ep {{ e.numero_episodio }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <select class="form-select" name="usuario">
+          {% for u in usuarios %}
+            <option value="{{ u.id }}" {% if comentario.usuario.id == u.id %}selected{% endif %}>{{ u.nombre_usuario }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Comentario</label>
+        <textarea class="form-control" name="texto_comentario" rows="3">{{ comentario.texto_comentario }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Parent (opcional)</label>
+        <select class="form-select" name="parent_comentario">
+          <option value="">-- Ninguno --</option>
+          {% for c in comentarios %}
+            <option value="{{ c.id }}" {% if comentario.parent_comentario and comentario.parent_comentario.id == c.id %}selected{% endif %}>
+              {{ c.usuario.nombre_usuario }} — {{ c.texto_comentario|truncatechars:50 }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label class="form-label">Fecha</label>
+          <input class="form-control" type="datetime-local" name="fecha_comentario" value="{{ comentario.fecha_comentario|date:'Y-m-d\\TH:i' }}">
+        </div>
+        <div class="col">
+          <label class="form-label">Likes</label>
+          <input class="form-control" type="number" name="likes" value="{{ comentario.likes }}">
+        </div>
+      </div>
+
+      <button class="btn btn-success">Guardar cambios</button>
+      <a class="btn btn-secondary" href="{% url 'app_Webtoon:ver_comentario' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
